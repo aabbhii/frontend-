@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Pledge Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0fdf4;
+        }
+        
+        .pledge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 128, 0, 0.1);
+        }
+        
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.5s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .completed {
+            background-color: #dcfce7;
+            border-left: 4px solid #22c55e;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header Section -->
+    <header class="bg-green-600 text-white py-6 px-4 shadow-lg">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center mr-3">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b1ea1f09-831b-4d98-8a49-a48f504b3120.png" alt="Circular green leaf icon representing environmental sustainability" class="w-8 h-8" />
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold">Green Pledge Tracker</h1>
+            </div>
+            <div class="flex items-center">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bc986823-62d8-46c4-9d46-d4a80057faf7.png" alt="User profile picture with green background and white silhouette" class="w-10 h-10 rounded-full border-2 border-white" />
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-green-300 rounded-full border border-white"></span>
+                </div>
+                <span class="ml-2 text-green-100 font-medium">Eco User</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-green-500 to-green-700 text-white py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Track Your Green Commitments</h2>
+            <p class="text-xl max-w-2xl mx-auto mb-8">Monitor your environmental pledges and see the positive impact you're making on our planet</p>
+            <button class="bg-white text-green-700 font-bold py-3 px-6 rounded-full hover:bg-green-100 transition">
+                Make A New Pledge
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white rounded-lg shadow p-6 flex items-center">
+                <div class="p-3 rounded-full bg-green-100 mr-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a782b910-ac92-4a71-9229-518ed8801a6d.png" alt="Icon of a checkmark inside a circle representing completed pledges" class="w-6 h-6" />
+                </div>
+                <div>
+                    <p class="text-gray-500">Completed</p>
+                    <p class="text-2xl font-bold text-green-600">12</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 flex items-center">
+                <div class="p-3 rounded-full bg-amber-100 mr-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/deba08cb-dd78-40c8-a50d-d79264f1149b.png" alt="Icon of a clock representing in-progress pledges" class="w-6 h-6" />
+                </div>
+                <div>
+                    <p class="text-gray-500">In Progress</p>
+                    <p class="text-2xl font-bold text-amber-500">5</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 flex items-center">
+                <div class="p-3 rounded-full bg-blue-100 mr-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/267bf099-4e23-454e-8070-745146a6a439.png" alt="Icon of a calendar representing upcoming pledges" class="w-6 h-6" />
+                </div>
+                <div>
+                    <p class="text-gray-500">Upcoming</p>
+                    <p class="text-2xl font-bold text-blue-500">3</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 flex items-center">
+                <div class="p-3 rounded-full bg-purple-100 mr-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eb6a1c09-165e-47b3-b843-e93d0fd9510b.png" alt="Icon of a tree representing positive environmental impact" class="w-6 h-6" />
+                </div>
+                <div>
+                    <p class="text-gray-500">CO₂ Reduced</p>
+                    <p class="text-2xl font-bold text-purple-600">842 kg</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pledge Tracking Section -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-bold text-gray-800">Your Active Pledges</h3>
+            <div class="flex space-x-2">
+                <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">All</button>
+                <button class="bg-white text-green-600 border border-green-600 px-4 py-2 rounded hover:bg-green-50">In Progress</button>
+                <button class="bg-white text-green-600 border border-green-600 px-4 py-2 rounded hover:bg-green-50">Completed</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Pledge Card 1 -->
+            <div class="pledge-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/49e2a3d0-38cb-4382-89c9-389031d88f10.png" alt="Recycling station with colorful bins for paper, plastic, and glass in a modern urban park" class="w-full h-48 object-cover" />
+                    <div class="absolute top-4 right-4">
+                        <svg width="40" height="40" viewBox="0 0 40 40">
+                            <circle class="progress-ring__circle" stroke="#e5e7eb" stroke-width="4" fill="transparent" r="16" cx="20" cy="20" />
+                            <circle class="progress-ring__circle" stroke="#22c55e" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="25" fill="transparent" r="16" cx="20" cy="20" />
+                        </svg>
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-green-600">75%</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">Recycling Commitment</h4>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Progress</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Recycle all paper, plastic and glass waste for 30 days</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Started: May 15</span>
+                        <span class="text-green-600 font-medium">3 days left</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pledge Card 2 -->
+            <div class="pledge-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 completed">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9452d904-6717-414c-9284-6d973ea26c19.png" alt="Modern electric car charging at a solar-powered station in a city parking lot" class="w-full h-48 object-cover" />
+                    <div class="absolute top-4 right-4">
+                        <svg width="40" height="40" viewBox="0 0 40 40">
+                            <circle class="progress-ring__circle" stroke="#e5e7eb" stroke-width="4" fill="transparent" r="16" cx="20" cy="20" />
+                            <circle class="progress-ring__circle" stroke="#22c55e" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="0" fill="transparent" r="16" cx="20" cy="20" />
+                        </svg>
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-green-600">100%</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">Car Free Month</h4>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Completed</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Use public transport or bike instead of car for all trips</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Completed: June 2</span>
+                        <span class="text-green-600 font-medium">23 kg CO₂ saved</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pledge Card 3 -->
+            <div class="pledge-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b793634c-488b-47be-9146-dcd2aea68a13.png" alt="Vegetable garden with ripe tomatoes and herbs in wooden planters on a sunny balcony" class="w-full h-48 object-cover" />
+                    <div class="absolute top-4 right-4">
+                        <svg width="40" height="40" viewBox="0 0 40 40">
+                            <circle class="progress-ring__circle" stroke="#e5e7eb" stroke-width="4" fill="transparent" r="16" cx="20" cy="20" />
+                            <circle class="progress-ring__circle" stroke="#22c55e" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="50" fill="transparent" r="16" cx="20" cy="20" />
+                        </svg>
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-green-600">50%</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">Grow Your Own Food</h4>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded">In Progress</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Grow at least 3 types of vegetables at home</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Started: June 1</span>
+                        <span class="text-green-600 font-medium">14 days left</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pledge Card 4 -->
+            <div class="pledge-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/befc4248-7bd4-40d7-ae35-f75d4526ebf8.png" alt="Energy-efficient LED light bulbs in various warm colors on a wooden table" class="w-full h-48 object-cover" />
+                    <div class="absolute top-4 right-4">
+                        <svg width="40" height="40" viewBox="0 0 40 40">
+                            <circle class="progress-ring__circle" stroke="#e5e7eb" stroke-width="4" fill="transparent" r="16" cx="20" cy="20" />
+                            <circle class="progress-ring__circle" stroke="#22c55e" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="80" fill="transparent" r="16" cx="20" cy="20" />
+                        </svg>
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-green-600">20%</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">Switch to LED Bulbs</h4>
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Started</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Replace all incandescent bulbs with LED alternatives</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Started: June 10</span>
+                        <span class="text-green-600 font-medium">4 days left</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pledge Card 5 -->
+            <div class="pledge-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b0345a33-36e9-4053-ae2d-35031b26a9d4.png" alt="Reusable shopping bags and water bottles neatly arranged on a kitchen counter" class="w-full h-48 object-cover" />
+                    <div class="absolute top-4 right-4">
+                        <svg width="40" height="40" viewBox="0 0 40 40">
+                            <circle class="progress-ring__circle" stroke="#e5e7eb" stroke-width="4" fill="transparent" r="16" cx="20" cy="20" />
+                            <circle class="progress-ring__circle" stroke="#22c55e" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="40" fill="transparent" r="16" cx="20" cy="20" />
+                        </svg>
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-green-600">60%</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">Reduce Single-Use Plastic</h4>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Progress</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Use reusable bags and containers for shopping</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Started: May 25</span>
+                        <span class="text-green-600 font-medium">7 days left</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pledge Card 6 -->
+            <div class="pledge-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1cbc31bf-469e-4ef2-a3d2-1e707227f23b.png" alt="Digital tablet showing energy consumption graphs in a modern eco-smart home" class="w-full h-48 object-cover" />
+                    <div class="absolute top-4 right-4">
+                        <svg width="40" height="40" viewBox="0 0 40 40">
+                            <circle class="progress-ring__circle" stroke="#e5e7eb" stroke-width="4" fill="transparent" r="16" cx="20" cy="20" />
+                            <circle class="progress-ring__circle" stroke="#22c55e" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="65" fill="transparent" r="16" cx="20" cy="20" />
+                        </svg>
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-green-600">35%</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-xl font-bold text-gray-800">Energy Monitoring</h4>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">New</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Track and reduce household energy consumption by 15%</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Starts: June 15</span>
+                        <span class="text-green-600 font-medium">3 days until start</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Visualization -->
+    <section class="bg-green-50 py-12 px-4">
+        <div class="container mx-auto">
+            <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Your Environmental Impact</h3>
+            <div class="bg-white rounded-xl shadow-lg p-6 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-700 mb-4">CO₂ Emissions Reduced</h4>
+                        <div class="h-64">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eb012f3d-061e-4f46-852f-281dc715ace3.png" alt="Bar chart visualization showing monthly CO₂ reduction with green bars growing over time" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-700 mb-4">Pledge Completion Rate</h4>
+                        <div class="h-64">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d8d533c9-4b86-4d8b-a014-b7af40516e2e.png" alt="Pie chart showing 65% completed pledges in green, 25% in progress in yellow, and 10% not started in gray" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="bg-green-600 text-white py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">Ready to make a difference?</h3>
+            <p class="text-xl max-w-2xl mx-auto mb-8">Join thousands of people committed to a greener future</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-green-700 font-bold py-3 px-8 rounded-full hover:bg-green-100 transition">
+                    Start Tracking Today
+                </button>
+                <button class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-green-700 transition">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Green Pledge Tracker</h4>
+                    <p class="text-gray-400">Helping individuals make measurable environmental impact through daily commitments.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Pledges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Impact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tips & Guides</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Success Stories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ac28c7d4-24a3-4213-9432-8bcf73ecd920.png" alt="Facebook social media icon in white" class="w-6 h-6" />
+                        </a>
+                        <a href="#">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/594a865d-1f15-47e7-b37b-353c62a2f1d6.png" alt="Twitter social media icon in white" class="w-6 h-6" />
+                        </a>
+                        <a href="#">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7574d4b5-ed56-4e6a-9f65-4ec6c7340d56.png" alt="Instagram social media icon in white" class="w-6 h-6" />
+                        </a>
+                        <a href="#">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d2281297-2ed7-405d-bf04-9c907c0b2ef2.png" alt="LinkedIn social media icon in white" class="w-6 h-6" />
+                        </a>
+                    </div>
+                    <p class="text-gray-400">contact@greenpledgetracker.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>© 2023 Green Pledge Tracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Pledge tracking functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update progress rings
+            const progressCircles = document.querySelectorAll('.progress-ring__circle:nth-child(2)');
+            
+            progressCircles.forEach(circle => {
+                const percentText = circle.nextElementSibling.textContent.replace('%', '');
+                const percent = parseInt(percentText);
+                const circumference = 2 * Math.PI * 16;
+                const offset = circumference - (percent / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+            });
+            
+            // Simple pledge completion toggle
+            const pledgeCards = document.querySelectorAll('.pledge-card');
+            pledgeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (!this.classList.contains('completed')) {
+                        this.classList.add('completed');
+                        const statusBadge = this.querySelector('.rounded:not(.progress-ring__circle)');
+                        if (statusBadge) {
+                            statusBadge.textContent = 'Completed';
+                            statusBadge.classList.remove('bg-amber-100', 'text-amber-800', 'bg-blue-100', 'text-blue-800', 'bg-purple-100', 'text-purple-800');
+                            statusBadge.classList.add('bg-green-100', 'text-green-800');
+                        }
+                        
+                        const progressCircle = this.querySelector('.progress-ring__circle:nth-child(2)');
+                        if (progressCircle) {
+                            const circumference = 2 * Math.PI * 16;
+                            progressCircle.style.strokeDashoffset = 0;
+                        }
+                        
+                        const percentDisplay = this.querySelector('.absolute span');
+                        if (percentDisplay) {
+                            percentDisplay.textContent = '100%';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
